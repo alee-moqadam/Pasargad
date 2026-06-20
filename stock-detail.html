@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>جزئیات نماد فولاد</title>
+  <link rel="stylesheet" href="./stock-detail.css?v=7">
+</head>
+<body>
+  <main class="app">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="icon-button back-button" type="button" aria-label="بازگشت">‹</button>
+      <div class="topbar-stock-info" id="topbarStockInfo" aria-hidden="true">
+        <strong class="topbar-stock-symbol ticker">فولاد</strong>
+        <span class="topbar-stock-price price-roller" id="topbarStockPrice" aria-live="off"></span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" type="button" aria-label="اشتراک‌گذاری">↗</button>
+        <button class="icon-button" id="watchButton" type="button" aria-label="افزودن فولاد به دیده‌بان" aria-pressed="false">＋</button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- COMPANY HEADER -->
+      <section class="company-header" aria-labelledby="company-name">
+        <p class="company-name" id="company-name"><span class="symbol-with-status">فولاد مبارکه اصفهان · بورس<span class="market-status-dot market-status-dot--closed" tabindex="0" aria-label="بازار بسته است" title="بازار بسته است"><span class="market-status-dot__inner" aria-hidden="true"></span></span></span></p>
+        <h1 class="ticker-label ticker">فولاد</h1>
+        <div class="price-line">
+          <h2 class="price price-roller" id="mainStockPrice" aria-live="polite"></h2>
+          <span class="price-status" aria-hidden="true">➤</span>
+        </div>
+        <div class="daily-change" id="dailyChange" aria-label="210 ریال، معادل 2.76 درصد کاهش"><span class="rial-value percent-change" id="percentChange">▼ 210- ریال (%2.76-)</span><strong class="time-label" id="priceTimeLabel">امروز</strong></div>
+      </section>
+
+      <div class="market-view-stage">
+        <p class="market-view-label" id="marketViewLabel">۵ مظنه برتر</p>
+        <button class="chart-view-toggle" id="chartViewToggle" type="button" aria-label="نمایش نمودار" title="نمایش نمودار">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <line x1="3" y1="5" x2="17" y2="5"></line>
+            <circle cx="13.5" cy="5" r="1.4"></circle>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <circle cx="6.5" cy="10" r="1.4"></circle>
+            <line x1="3" y1="15" x2="17" y2="15"></line>
+            <circle cx="10" cy="15" r="1.4"></circle>
+          </svg>
+        </button>
+
+        <div class="market-panel" id="chartPanel" hidden>
+          <!-- CHART SECTION -->
+          <section class="chart-section" aria-label="نمودار قیمت نماد فولاد">
+            <div class="chart-wrap chart-container" id="chartWrap">
+              <svg id="priceChart" viewBox="0 0 354 205" preserveAspectRatio="none" role="img" aria-label="نمودار روزانه فولاد با حرکت منفی">
+                <line class="chart-guideline" x1="0" y1="91" x2="354" y2="91"></line>
+                <path class="chart-line" id="chartLine"></path>
+                <circle class="endpoint-dot" id="endpointDot" r="3.25"></circle>
+                <line class="selection-line" id="selectionLine" y1="7" y2="195" visibility="hidden"></line>
+                <circle class="selection-dot" id="selectionDot" r="4.5" visibility="hidden"></circle>
+              </svg>
+            </div>
+          </section>
+
+          <!-- RANGE TABS -->
+          <div class="range-tabs" role="tablist" aria-label="بازه زمانی نمودار">
+            <button class="range-tab is-active" type="button" role="tab" aria-selected="true" data-range="1D">الان</button>
+            <button class="range-tab" type="button" role="tab" aria-selected="false" data-range="1W">هفته</button>
+            <button class="range-tab" type="button" role="tab" aria-selected="false" data-range="1M">ماه</button>
+            <button class="range-tab" type="button" role="tab" aria-selected="false" data-range="3M">3 ماه</button>
+            <button class="range-tab" type="button" role="tab" aria-selected="false" data-range="1Y">سال</button>
+            <button class="range-tab advanced" id="advancedChartButton" type="button">پیشرفته</button>
+          </div>
+        </div>
+
+        <!-- FIVE-LEVEL ORDER BOOK -->
+        <section class="market-panel order-book" id="orderBookPanel" aria-label="۵ مظنه برتر">
+          <div class="orderbook-table">
+            <div class="order-book-head">
+              <span>تعداد</span><span>حجم</span><span>خرید</span><span>فروش</span><span>حجم</span><span>تعداد</span>
+            </div>
+            <div class="order-row order-row--level-1"><span>143</span><span>1.2M</span><span class="bid-price">7,410</span><span class="ask-price">7,430</span><span>890K</span><span>96</span></div>
+            <div class="order-row order-row--level-2"><span>118</span><span>980K</span><span class="bid-price">7,400</span><span class="ask-price">7,440</span><span>1.1M</span><span>83</span></div>
+            <div class="order-row order-row--level-3"><span>91</span><span>760K</span><span class="bid-price">7,390</span><span class="ask-price">7,450</span><span>940K</span><span>72</span></div>
+            <div class="order-row order-row--level-4"><span>76</span><span>1.5M</span><span class="bid-price">7,380</span><span class="ask-price">7,460</span><span>730K</span><span>61</span></div>
+            <div class="order-row order-row--level-5"><span>54</span><span>620K</span><span class="bid-price">7,370</span><span class="ask-price">7,470</span><span>1.4M</span><span>48</span></div>
+          </div>
+          <div class="order-book-footer-row">
+            <span class="bid-total ltr">5.06M</span>
+            <button class="orderbook-all-link" id="showAllQuotes" type="button">نمایش همه مظنه‌ها</button>
+            <span class="ask-total ltr">5.06M</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- NEWS TEASER -->
+      <article class="top-news">
+        <div class="news-teaser-top">
+          <span class="news-teaser-label">خبر مهم</span>
+          <time class="news-time" datetime="PT1H">نبض بازار / ۱ ساعت پیش</time>
+        </div>
+        <h3>افت تقاضا در نماد فولاد هم‌زمان با فشار عرضه در گروه فلزات اساسی</h3>
+        <div class="news-teaser-bottom">
+          <button class="action-link teaser-action" type="button">ادامه مطلب</button>
+        </div>
+      </article>
+
+      <!-- POSITION SECTION -->
+      <section class="module" aria-labelledby="position-title">
+        <div class="module-heading"><h2 id="position-title">موقعیت‌ها</h2><span class="chevron" aria-hidden="true">‹</span></div>
+        <div class="metrics-grid">
+          <div class="metric"><span>تعداد سهام</span><strong class="persian-number">1,250</strong></div>
+          <div class="metric"><span>ارزش دارایی</span><strong class="rial-value">9,275,000 ﷼</strong></div>
+          <div class="metric"><span>میانگین خرید</span><strong class="rial-value">7,980 ریال</strong></div>
+          <div class="metric"><span>سهم از پرتفوی</span><strong class="persian-number">8.40%</strong></div>
+          <div class="metric"><span>بازده امروز</span><strong class="negative rial-value">262,500- ریال (%2.76-)</strong></div>
+          <div class="metric"><span>بازده کل</span><strong class="negative rial-value">700,000- ریال (%7.01-)</strong></div>
+        </div>
+      </section>
+
+      <!-- ACTIVE ORDERS -->
+      <section class="module active-orders" aria-labelledby="orders-title">
+        <div class="module-heading"><h2 id="orders-title">سفارش‌های فعال</h2><span class="chevron" aria-hidden="true">‹</span></div>
+        <p>سفارش خرید فعالی برای این نماد ثبت نشده است.<br>سفارش فروش فعالی برای این نماد ثبت نشده است.</p>
+        <button class="action-link prototype-action" type="button">ثبت سفارش جدید</button>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="module" aria-labelledby="about-title">
+        <div class="module-heading"><h2 id="about-title">درباره فولاد مبارکه اصفهان</h2></div>
+        <p class="about-copy">
+          شرکت فولاد مبارکه اصفهان یکی از بزرگ‌ترین تولیدکنندگان فولاد در ایران است و در زمینه تولید محصولات فولادی تخت، ورق گرم، ورق سرد و محصولات مرتبط فعالیت می‌کند.
+          <span class="about-extra" id="aboutExtra"> این شرکت از ناشران بزرگ گروه فلزات اساسی در بازار سرمایه ایران به‌شمار می‌رود.</span>
+        </p>
+        <button class="action-link" id="showMoreAbout" type="button" aria-expanded="false">نمایش بیشتر</button>
+        <div class="about-grid">
+          <div class="metric"><span>صنعت</span><strong>فلزات اساسی</strong></div>
+          <div class="metric"><span>بازار</span><strong>بورس</strong></div>
+          <div class="metric"><span>تابلو</span><strong>بازار اول</strong></div>
+          <div class="metric"><span>محل شرکت</span><strong>اصفهان</strong></div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="module" aria-labelledby="stats-title">
+        <div class="module-heading"><h2 id="stats-title">آمار</h2><span class="chevron" aria-hidden="true">‹</span></div>
+        <div class="quote-balance" aria-label="بهترین تقاضا و عرضه">
+          <div class="quote-side"><span>بهترین تقاضا</span><strong class="rial-value">7,410 × 1.2M</strong></div>
+          <div class="balance-track" aria-hidden="true"></div>
+          <div class="quote-side"><span>بهترین عرضه</span><strong class="rial-value">7,430 × 890K</strong></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><span>قیمت پایانی</span><strong class="rial-value">7,380 ریال</strong></div>
+          <div class="stat"><span>اولین قیمت</span><strong class="rial-value">7,560 ریال</strong></div>
+          <div class="stat"><span>بیشترین قیمت امروز</span><strong class="rial-value">7,680 ریال</strong></div>
+          <div class="stat"><span>کمترین قیمت امروز</span><strong class="rial-value">7,320 ریال</strong></div>
+          <div class="stat"><span>حجم معاملات</span><strong class="persian-number">84.2M</strong></div>
+          <div class="stat"><span>ارزش معاملات</span><strong class="rial-value">621.4B ریال</strong></div>
+          <div class="stat"><span>تعداد معاملات</span><strong class="persian-number">12,840</strong></div>
+          <div class="stat"><span>ارزش بازار</span><strong class="rial-value">4,283T ریال</strong></div>
+          <div class="stat"><span><span class="ltr">EPS</span></span><strong class="persian-number">1,240</strong></div>
+          <div class="stat"><span><span class="ltr">P/E</span></span><strong class="persian-number">5.95</strong></div>
+          <div class="stat"><span>شناوری سهم</span><strong class="persian-number">26%</strong></div>
+          <div class="stat"><span>حجم مبنا</span><strong class="persian-number">15.2M</strong></div>
+          <div class="stat"><span>دامنه روزانه</span><strong class="persian-number">-3% تا +3%</strong></div>
+          <div class="stat"><span>وضعیت نماد</span><strong>مجاز</strong></div>
+        </div>
+      </section>
+
+      <!-- NEWS LIST -->
+      <section class="module" aria-labelledby="news-title">
+        <div class="module-heading"><h2 id="news-title">اخبار</h2><span class="news-meta" aria-hidden="true">نمایش همه</span></div>
+        <div class="news-list">
+          <article class="news-item">
+            <div>
+              <div class="news-meta">دنیای بورس · ۲ ساعت پیش</div>
+              <h3>فشار فروش در گروه فلزات اساسی باعث عقب‌نشینی نماد فولاد شد</h3>
+              <div class="ticker-performance">فولاد -2.76% | فملی -1.84%</div>
+            </div>
+            <div class="thumbnail" aria-label="تصویر نمونه خبر"></div>
+          </article>
+          <article class="news-item">
+            <div>
+              <div class="news-meta">اقتصاد آنلاین · ۳ ساعت پیش</div>
+              <h3>معامله‌گران حقیقی در نمادهای بزرگ بازار محتاط‌تر شدند</h3>
+              <div class="ticker-performance">فولاد -2.76% | شستا -1.12%</div>
+            </div>
+            <div class="thumbnail" aria-label="تصویر نمونه خبر"></div>
+          </article>
+          <article class="news-item">
+            <div>
+              <div class="news-meta">نبض بورس · ۵ ساعت پیش</div>
+              <h3>بررسی وضعیت تقاضا در گروه فلزات اساسی پس از افت شاخص کل</h3>
+              <div class="ticker-performance">فولاد -2.76% | فملی -1.84% | کاوه -0.95%</div>
+            </div>
+            <div class="thumbnail" aria-label="تصویر نمونه خبر"></div>
+          </article>
+        </div>
+        <button class="action-link show-more-news prototype-action" type="button">نمایش بیشتر</button>
+      </section>
+
+      <p class="prototype-note">این صفحه یک نمونه اولیه آزمایشی است. داده‌ها واقعی یا زنده نیستند و نباید مبنای تصمیم‌گیری سرمایه‌گذاری قرار بگیرند.</p>
+    </div>
+
+    <!-- STICKY TRADE BAR -->
+    <aside class="trade-bar" aria-label="خلاصه معامله">
+      <div class="volume-summary"><span>حجم امروز</span><strong class="persian-number">84,200,000</strong></div>
+      <div class="trade-fab">
+        <button class="trade-button" id="tradeButton" type="button" aria-expanded="false" aria-controls="tradeActionMenu" aria-label="باز کردن منوی معامله">معامله</button>
+        <div class="trade-action-menu" id="tradeActionMenu" aria-hidden="true" inert>
+          <button class="trade-action-item" id="buyActionButton" type="button">خرید</button>
+          <button class="trade-action-item" id="sellActionButton" type="button">فروش</button>
+          <button class="trade-action-item" id="orderActionButton" type="button">ثبت سفارش</button>
+        </div>
+      </div>
+    </aside>
+    <button class="trade-action-backdrop" id="tradeActionBackdrop" type="button" aria-label="بستن منوی معامله" tabindex="-1"></button>
+
+  </main>
+
+  <div class="trade-screen" id="buyTradeScreen" role="dialog" aria-modal="true" aria-labelledby="buyTradeTitle" hidden>
+    <section class="trade-screen-panel">
+      <header class="trade-screen-header">
+        <button class="trade-screen-close" type="button" data-close-trade-screen aria-label="بستن">‹</button>
+        <h2 class="trade-screen-title" id="buyTradeTitle">خرید فولاد</h2>
+      </header>
+      <div class="order-ticket">
+        <div class="order-ticket-row"><span>نماد</span><strong class="order-ticket-field">فولاد</strong></div>
+        <div class="order-ticket-row"><span>نوع سفارش</span><strong class="order-ticket-field">محدود</strong></div>
+        <div class="order-ticket-row"><span>قیمت</span><strong class="order-ticket-field rial-value">7,410 ریال</strong></div>
+        <div class="order-ticket-row"><span>تعداد</span><strong class="order-ticket-field number">1,000</strong></div>
+        <div class="order-ticket-summary"><span>ارزش سفارش</span><strong class="order-ticket-field rial-value">7,410,000 ریال</strong></div>
+        <div class="order-ticket-row"><span>اعتبار سفارش</span><strong class="order-ticket-field">امروز</strong></div>
+        <div class="order-ticket-actions">
+          <button class="order-submit-button buy-submit" type="button" data-prototype-submit>ثبت سفارش خرید</button>
+          <button class="order-cancel-button" type="button" data-close-trade-screen>انصراف</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="trade-screen" id="sellTradeScreen" role="dialog" aria-modal="true" aria-labelledby="sellTradeTitle" hidden>
+    <section class="trade-screen-panel">
+      <header class="trade-screen-header">
+        <button class="trade-screen-close" type="button" data-close-trade-screen aria-label="بستن">‹</button>
+        <h2 class="trade-screen-title" id="sellTradeTitle">فروش فولاد</h2>
+      </header>
+      <div class="order-ticket">
+        <div class="order-ticket-row"><span>نماد</span><strong class="order-ticket-field">فولاد</strong></div>
+        <div class="order-ticket-row"><span>نوع سفارش</span><strong class="order-ticket-field">محدود</strong></div>
+        <div class="order-ticket-row"><span>قیمت</span><strong class="order-ticket-field rial-value">7,430 ریال</strong></div>
+        <div class="order-ticket-row"><span>تعداد</span><strong class="order-ticket-field number">1,000</strong></div>
+        <div class="order-ticket-summary"><span>ارزش سفارش</span><strong class="order-ticket-field rial-value">7,430,000 ریال</strong></div>
+        <div class="order-ticket-row"><span>اعتبار سفارش</span><strong class="order-ticket-field">امروز</strong></div>
+        <div class="order-ticket-actions">
+          <button class="order-submit-button" type="button" data-prototype-submit>ثبت سفارش فروش</button>
+          <button class="order-cancel-button" type="button" data-close-trade-screen>انصراف</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="trade-screen" id="optionTradeScreen" role="dialog" aria-modal="true" aria-labelledby="optionTradeTitle" hidden>
+    <section class="trade-screen-panel">
+      <header class="trade-screen-header">
+        <button class="trade-screen-close" type="button" data-close-trade-screen aria-label="بستن">‹</button>
+        <h2 class="trade-screen-title" id="optionTradeTitle">اختیار معامله فولاد</h2>
+      </header>
+      <div class="order-ticket">
+        <div class="order-ticket-row"><span>نماد پایه</span><strong class="order-ticket-field">فولاد</strong></div>
+        <div class="order-ticket-row"><span>نوع قرارداد</span><strong class="order-ticket-field">اختیار خرید</strong></div>
+        <div class="order-ticket-row"><span>سررسید</span><strong class="order-ticket-field number">1403/12/22</strong></div>
+        <div class="order-ticket-row"><span>قیمت اعمال</span><strong class="order-ticket-field rial-value">7,500 ریال</strong></div>
+        <div class="order-ticket-summary"><span>قیمت پیشنهادی</span><strong class="order-ticket-field rial-value">320 ریال</strong></div>
+        <div class="order-ticket-row"><span>تعداد قرارداد</span><strong class="order-ticket-field number">10</strong></div>
+        <div class="order-ticket-actions">
+          <button class="order-submit-button" type="button" data-prototype-submit>ثبت سفارش اختیار</button>
+          <button class="order-cancel-button" type="button" data-close-trade-screen>انصراف</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="market-depth-modal" id="marketDepthModal" role="dialog" aria-modal="true" aria-labelledby="marketDepthTitle" hidden>
+    <button class="market-depth-overlay" id="marketDepthOverlay" type="button" aria-label="بستن" tabindex="-1"></button>
+    <section class="market-depth-sheet" id="marketDepthSheet">
+      <header>
+        <h2 id="marketDepthTitle">عمق بازار و همه مظنه‌ها</h2>
+        <button class="market-depth-close" id="marketDepthClose" type="button">بستن</button>
+      </header>
+      <div class="depth-chart" aria-label="نمودار عمق بازار">
+        <svg id="depthChart" viewBox="0 0 354 120" role="img" aria-label="نمودار عمق تقاضا و عرضه"></svg>
+      </div>
+      <div class="extended-orderbook">
+        <div class="order-book-head">
+          <span>تعداد</span><span>حجم خرید</span><span>قیمت خرید</span><span>قیمت فروش</span><span>حجم فروش</span><span>تعداد</span>
+        </div>
+        <div class="order-row"><span>143</span><span>1.2M</span><span class="bid-price">7,410</span><span class="ask-price">7,430</span><span>890K</span><span>96</span></div>
+        <div class="order-row"><span>118</span><span>980K</span><span class="bid-price">7,400</span><span class="ask-price">7,440</span><span>1.1M</span><span>83</span></div>
+        <div class="order-row"><span>91</span><span>760K</span><span class="bid-price">7,390</span><span class="ask-price">7,450</span><span>940K</span><span>72</span></div>
+        <div class="order-row"><span>76</span><span>1.5M</span><span class="bid-price">7,380</span><span class="ask-price">7,460</span><span>730K</span><span>61</span></div>
+        <div class="order-row"><span>54</span><span>620K</span><span class="bid-price">7,370</span><span class="ask-price">7,470</span><span>1.4M</span><span>48</span></div>
+        <div class="order-row"><span>47</span><span>510K</span><span class="bid-price">7,360</span><span class="ask-price">7,480</span><span>830K</span><span>44</span></div>
+        <div class="order-row"><span>42</span><span>470K</span><span class="bid-price">7,350</span><span class="ask-price">7,490</span><span>760K</span><span>39</span></div>
+        <div class="order-row"><span>36</span><span>390K</span><span class="bid-price">7,340</span><span class="ask-price">7,500</span><span>690K</span><span>35</span></div>
+        <div class="order-row"><span>31</span><span>330K</span><span class="bid-price">7,330</span><span class="ask-price">7,510</span><span>610K</span><span>29</span></div>
+        <div class="order-row"><span>25</span><span>280K</span><span class="bid-price">7,320</span><span class="ask-price">7,520</span><span>540K</span><span>24</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">این فقط یک نمونه اولیه است.</div>
+
+  <script src="./mock-data.js?v=4"></script>
+  <script src="./stock-detail-page.js?v=5"></script>
+</body>
+</html>

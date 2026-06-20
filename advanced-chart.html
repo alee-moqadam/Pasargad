@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>نمودار پیشرفته فولاد</title>
+  <link rel="stylesheet" href="./advanced-chart.css?v=3">
+</head>
+<body>
+  <main class="advanced-app">
+    <header class="advanced-topbar">
+      <button class="advanced-icon-button" id="advancedBackButton" type="button" aria-label="بازگشت">‹</button>
+      <div class="advanced-symbol">
+        <strong id="advancedSymbol">فولاد</strong>
+        <span id="advancedCompany">فولاد مبارکه اصفهان · بورس</span>
+      </div>
+      <button class="advanced-icon-button" id="chartTypeButton" type="button" aria-label="تغییر نوع نمودار">⌁</button>
+    </header>
+
+    <section class="advanced-summary" aria-label="خلاصه قیمت">
+      <div>
+        <span>قیمت لحظه‌ای</span>
+        <strong id="advancedPrice">7,420 ریال</strong>
+      </div>
+      <div class="advanced-change">
+        <span>تغییر امروز</span>
+        <strong id="advancedChange">2.76%-</strong>
+      </div>
+    </section>
+
+    <nav class="advanced-toolbar" aria-label="ابزارهای نمودار">
+      <button type="button" data-tool="cursor" class="is-active">نشانگر</button>
+      <button type="button" data-tool="trend">خط روند</button>
+      <button type="button" data-tool="measure">اندازه‌گیری</button>
+      <button type="button" data-tool="reset">بازنشانی</button>
+    </nav>
+
+    <section class="advanced-chart-shell">
+      <div class="advanced-chart-heading">
+        <div><strong id="advancedHeading">فولاد · 15</strong><span id="advancedOhlc">O 7,390 H 7,460 L 7,360 C 7,420</span></div>
+        <span class="advanced-live-indicator">داده نمونه</span>
+      </div>
+      <div class="advanced-chart-area" id="advancedChartArea">
+        <svg id="advancedChart" viewBox="0 0 900 480" preserveAspectRatio="none" role="img" aria-label="نمودار شمعی نمونه فولاد">
+          <g id="advancedGrid"></g>
+          <g id="advancedCandles"></g>
+          <line class="advanced-crosshair" id="advancedCrosshairX" x1="0" x2="900" visibility="hidden"></line>
+          <line class="advanced-crosshair" id="advancedCrosshairY" y1="0" y2="480" visibility="hidden"></line>
+        </svg>
+        <div class="advanced-price-axis" id="advancedPriceAxis" aria-hidden="true"></div>
+        <div class="advanced-time-axis" aria-hidden="true"><span>09:00</span><span>10:30</span><span>12:00</span><span>13:30</span></div>
+      </div>
+    </section>
+
+    <nav class="advanced-timeframes" aria-label="بازه زمانی">
+      <button class="is-active" type="button" data-count="34">15د</button>
+      <button type="button" data-count="28">1س</button>
+      <button type="button" data-count="24">4س</button>
+      <button type="button" data-count="20">روزانه</button>
+      <button type="button" data-count="16">هفتگی</button>
+    </nav>
+  </main>
+  <script src="./mock-data.js?v=3"></script>
+  <script src="./advanced-chart.js?v=3"></script>
+</body>
+</html>
