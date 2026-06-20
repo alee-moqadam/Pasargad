@@ -636,15 +636,15 @@
         window.history.back();
         return;
       }
-      window.location.href = "./home.html";
+      window.location.href = "./index.html";
     });
 
     document.querySelectorAll(".bottom-nav button").forEach((button) => {
       button.addEventListener("click", () => {
         closeTradeActionMenu(false);
         const destinations = {
-          "بازار": "./home.html",
-          "خانه": "./home.html",
+          "بازار": "./index.html",
+          "خانه": "./index.html",
           "دیده‌بان": "./watchlist.html",
           "پرتفوی": "./portfolio.html",
           "سفارش‌ها": "./order-status.html",

@@ -52,17 +52,17 @@ document.addEventListener("DOMContentLoaded", () => {
     withdraw: "banking.html",
     settings: "account.html",
     support: "account.html",
-    recovery: "home.html",
+    recovery: "index.html",
     "stock-detail": "search.html"
   };
   const routes = Object.fromEntries(Object.entries(routeTitles).map(([name, title]) => [name, {
     title,
-    backFallback: routeFallbacks[name] || "home.html",
+    backFallback: routeFallbacks[name] || "index.html",
     isMain: routeGroups.main.includes(name),
     hasScrollSearch: routeGroups.scrollSearch.includes(name),
     isStock: routeGroups.stock.includes(name)
   }]));
-  const currentRoute = routes[page] || { title: "", backFallback: "home.html", isMain: false, hasScrollSearch: false, isStock: false };
+  const currentRoute = routes[page] || { title: "", backFallback: "index.html", isMain: false, hasScrollSearch: false, isStock: false };
 
   const app = document.getElementById("pageApp");
   if (!app) return;
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const marketIcon = `<svg class="nav-market-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 9 12l4 3.2 6-8.2"/><circle cx="4" cy="17.5" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="13" cy="15.2" r="1.4"/><circle cx="19" cy="7" r="1.4"/></svg>`;
     const ordersIcon = `<svg class="nav-orders-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7.5h12"/><path d="M6 12h12"/><path d="M6 16.5h8"/><circle cx="4" cy="7.5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="16.5" r="1"/></svg>`;
     const items = [
-      ["home", marketIcon, "بازار", "home.html"],
+      ["home", marketIcon, "بازار", "index.html"],
       ["orders", ordersIcon, "معاملات", "orders.html"],
       ["portfolio", "▥", "پرتفوی", "portfolio.html"],
       ["notifications", "●", "اعلان‌ها", "notifications.html"],
@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderLogin() {
     shell(`<section class="hero-block"><p class="hero-eyebrow">ورود امن</p><h2>به حساب معاملاتی خود وارد شوید</h2><p>ورود آزمایشی با شماره موبایل یا ایمیل و رمز یک‌بارمصرف.</p></section>
-      <form class="card form-stack" data-navigate="home.html">
+      <form class="card form-stack" data-navigate="index.html">
         <div class="field"><label>شماره موبایل یا ایمیل</label><input required value="09121234567" inputmode="tel"></div>
         <div class="field"><label>رمز یا کد یک‌بارمصرف</label><input required value="123456" inputmode="numeric"></div>
         <button class="primary-button" type="submit">ورود موفق آزمایشی</button>
@@ -279,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="card"><div class="section-title"><h2>وضعیت پرونده</h2>${badge("در حال بررسی", "warning")}</div><div class="progress-list">${steps.map((item, i) =>
         `<div class="progress-step"><span class="step-dot">${i + 1}</span><div><strong>${item[0]}</strong><small class="muted tiny">ارائه‌دهنده احراز هویت و سامانه سجام</small></div>${badge(item[1], item[2])}</div>`
       ).join("")}</div></div>
-      <div class="button-row single">${button("home.html", "تأیید آزمایشی و ورود به برنامه")}${button("recovery.html?type=kyc", "مشاهده حالت در حال بررسی / رد شده", "secondary-button")}</div>`,
+      <div class="button-row single">${button("index.html", "تأیید آزمایشی و ورود به برنامه")}${button("recovery.html?type=kyc", "مشاهده حالت در حال بررسی / رد شده", "secondary-button")}</div>`,
       { title: "احراز هویت" });
   }
 
@@ -371,7 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="home-secondary-panel is-active" data-home-secondary-panel="gold">${renderMetalSortTags("gold")}<div class="home-section-heading"><h2>صندوق‌های طلای قابل معامله</h2>${goldFieldsMenu}</div>${renderMetalCards(goldFunds, "gold")}${renderOppositeMetalList(silverFunds, "silver", "برترین صندوق‌های نقره")}<div class="home-section-heading"><h2>سایر صندوق‌های طلا</h2></div>${renderMetalRows(goldFunds.slice(3), "gold")}</div>
       <div class="home-secondary-panel" data-home-secondary-panel="silver">${renderMetalSortTags("silver")}<div class="home-section-heading"><h2>صندوق‌های نقره قابل معامله</h2></div>${renderMetalCards(silverFunds, "silver")}${renderOppositeMetalList(goldFunds, "gold", "برترین صندوق‌های طلا")}<div class="home-section-heading"><h2>سایر صندوق‌های نقره</h2></div>${renderMetalRows(silverFunds.slice(3), "silver")}</div>
     </div>`;
-    const homeBrand = `<a class="home-brand" href="home.html" aria-label="بازار"><span class="home-brand-mark">ب</span><span>بازار</span></a>`;
+    const homeBrand = `<a class="home-brand" href="index.html" aria-label="بازار"><span class="home-brand-mark">ب</span><span>بازار</span></a>`;
     const profileAction = `<a class="topbar-action home-profile-link" href="account.html" aria-label="پروفایل کاربری"><span>ک</span></a>`;
     shell(`<div class="home-pull-search" id="homePullSearch"><button type="button" data-home-search-open>⌕ جستجو در بازار</button></div><div class="home-page">${homeTabs}${marketPanel}${fixedPanel}${metalsPanel}</div>${searchModal}`,
       { title: homeBrand, back: false, active: "home", action: profileAction });
@@ -569,9 +569,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "asset-unavailable": ["نماد در دسترس نیست", "نماد متوقف یا دارای محدودیت معاملاتی است.", "search.html"],
       "order-rejected": ["سفارش رد شد", "سفارش توسط سامانه کارگزاری یا محدودیت بازار رد شده است.", "order-status.html?status=rejected"],
       "partial-fill": ["سفارش بخشی انجام شد", "بخشی از تعداد سفارش با قیمت موجود تطبیق یافته است.", "order-status.html"],
-      "market-data-unavailable": ["داده بازار در دسترس نیست", "ارتباط با ارائه‌دهنده داده بازار موقتاً قطع است.", "home.html"],
+      "market-data-unavailable": ["داده بازار در دسترس نیست", "ارتباط با ارائه‌دهنده داده بازار موقتاً قطع است.", "index.html"],
       "account-restricted": ["حساب محدود شده است", "برای ادامه معامله باید اطلاعات بانکی یا هویتی بررسی شود.", "account.html"]
-    }[type] || ["خطای ناشناخته", "امکان تکمیل عملیات وجود ندارد.", "home.html"];
+    }[type] || ["خطای ناشناخته", "امکان تکمیل عملیات وجود ندارد.", "index.html"];
     shell(`<section class="hero-block"><p class="hero-eyebrow">مسیر بازیابی</p><h2>${recovery[0]}</h2><p>${recovery[1]}</p></section>
       <div class="card danger"><strong class="card-title">چه اتفاقی افتاد؟</strong><p class="body-copy muted">${recovery[1]} این یک حالت آزمایشی است و هیچ عملیات واقعی انجام نشده است.</p></div>
       <div class="card"><strong class="card-title">اقدام پیشنهادی</strong><div class="progress-list"><div class="progress-step"><span class="step-dot">1</span><div><strong>بررسی اطلاعات</strong><small class="muted tiny">وضعیت اتصال و اطلاعات حساب را بررسی کنید.</small></div></div><div class="progress-step"><span class="step-dot">2</span><div><strong>تلاش دوباره</strong><small class="muted tiny">پس از چند لحظه عملیات را تکرار کنید.</small></div></div><div class="progress-step"><span class="step-dot">3</span><div><strong>ارتباط با پشتیبانی</strong><small class="muted tiny">زمینه خطا و شناسه عملیات را ارسال کنید.</small></div></div></div></div>
@@ -588,7 +588,7 @@ document.addEventListener("DOMContentLoaded", () => {
     notifications: renderNotifications, support: renderSupport, recovery: renderRecovery
   };
   Object.entries(routeRenderers).forEach(([name, renderer]) => {
-    routes[name] = routes[name] || { title: "", backFallback: "home.html", isMain: false, hasScrollSearch: false, isStock: false };
+    routes[name] = routes[name] || { title: "", backFallback: "index.html", isMain: false, hasScrollSearch: false, isStock: false };
     routes[name].renderer = renderer;
   });
 
@@ -633,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.history.back();
       return;
     }
-    window.location.href = fallbackUrl || "home.html";
+    window.location.href = fallbackUrl || "index.html";
   }
 
   function initBackButtons() {
