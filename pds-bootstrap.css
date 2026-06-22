@@ -1,0 +1,64 @@
+:root {
+  --bs-body-bg: var(--pds-color-bg-default);
+  --bs-body-color: var(--pds-color-text-primary);
+  --bs-primary: var(--pds-color-action-primary);
+  --bs-primary-rgb: 0, 184, 6;
+  --bs-secondary: var(--pds-color-text-secondary);
+  --bs-success: var(--pds-color-state-success);
+  --bs-danger: var(--pds-color-state-danger);
+  --bs-warning: var(--pds-color-state-warning);
+  --bs-info: var(--pds-color-state-info);
+  --bs-light: var(--pds-color-neutral-100);
+  --bs-dark: var(--pds-color-neutral-900);
+  --bs-border-color: var(--pds-color-border-default);
+  --bs-border-radius: var(--pds-radius-sm);
+  --bs-border-radius-sm: var(--pds-radius-xs);
+  --bs-border-radius-lg: var(--pds-radius-md);
+  --bs-border-radius-xl: var(--pds-radius-lg);
+  --bs-border-radius-xxl: var(--pds-radius-xl);
+  --bs-border-radius-pill: var(--pds-radius-pill);
+  --bs-font-sans-serif: var(--pds-font-family-fa);
+  --bs-body-font-family: var(--pds-font-family-fa);
+  --bs-body-font-size: var(--pds-type-body-md-size);
+  --bs-body-line-height: calc(var(--pds-type-body-md-line) / var(--pds-type-body-md-size));
+  --bs-link-color: var(--pds-color-action-primary);
+  --bs-link-hover-color: var(--pds-color-action-primary-hover);
+  --bs-focus-ring-color: var(--pds-color-focus-ring);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--pds-color-action-primary);
+  --bs-btn-border-color: var(--pds-color-action-primary);
+  --bs-btn-hover-bg: var(--pds-color-action-primary-hover);
+  --bs-btn-hover-border-color: var(--pds-color-action-primary-hover);
+  --bs-btn-active-bg: var(--pds-color-action-primary-pressed);
+  --bs-btn-active-border-color: var(--pds-color-action-primary-pressed);
+  --bs-btn-disabled-bg: var(--pds-color-action-primary);
+  --bs-btn-disabled-border-color: var(--pds-color-action-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--pds-color-action-primary);
+  --bs-btn-border-color: var(--pds-color-action-primary);
+  --bs-btn-hover-bg: var(--pds-color-action-primary);
+  --bs-btn-hover-border-color: var(--pds-color-action-primary);
+  --bs-btn-active-bg: var(--pds-color-action-primary-pressed);
+  --bs-btn-active-border-color: var(--pds-color-action-primary-pressed);
+}
+
+.card,
+.modal-content,
+.dropdown-menu,
+.list-group-item,
+.table {
+  --bs-card-bg: var(--pds-color-bg-surface);
+  --bs-modal-bg: var(--pds-color-bg-surface);
+  --bs-dropdown-bg: var(--pds-color-bg-surface);
+  --bs-list-group-bg: var(--pds-color-bg-surface);
+  --bs-table-bg: var(--pds-color-bg-surface);
+  --bs-card-border-color: var(--pds-color-border-default);
+  --bs-modal-border-color: var(--pds-color-border-default);
+  --bs-dropdown-border-color: var(--pds-color-border-default);
+  --bs-list-group-border-color: var(--pds-color-border-default);
+  --bs-table-border-color: var(--pds-color-border-subtle);
+}

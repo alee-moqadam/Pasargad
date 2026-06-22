@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const page = document.body.dataset.page;
   const routeGroups = {
     main: ["home", "search", "watchlist", "portfolio", "market", "orders", "banking", "notifications", "account", "settings"],
-    scrollSearch: ["home", "search", "watchlist", "portfolio", "market", "fixed-income", "banking", "notifications", "support"],
+    scrollSearch: ["home", "search", "watchlist", "portfolio", "fixed-income", "banking", "notifications", "support"],
     stock: ["stock-detail", "holding-detail", "trade-ticket", "order-review", "order-status"]
   };
   const routeTitles = {
@@ -101,11 +101,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return `<a class="${kind}" href="${href}">${label}</a>`;
   }
 
-  function topbar(title, back = true, action = "") {
+  function topbar(title, back = true, action = "", extra = "", customRow = "") {
     return `<header class="page-topbar">
-      ${back ? `<button class="topbar-action back-link" type="button" data-back data-fallback="${currentRoute.backFallback}" aria-label="بازگشت">‹</button>` : '<span></span>'}
-      <h1>${title}</h1>
-      ${action || "<span></span>"}
+      ${customRow || `<div class="page-topbar-row">
+        ${back ? `<button class="topbar-action back-link" type="button" data-back data-fallback="${currentRoute.backFallback}" aria-label="بازگشت">‹</button>` : '<span></span>'}
+        <h1>${title}</h1>
+        ${action || "<span></span>"}
+      </div>`}
+      ${extra}
     </header>`;
   }
 
@@ -127,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function shell(content, options = {}) {
     const hasNav = options.nav || currentRoute.isMain;
     app.className = `static-app ${hasNav ? "has-bottom-nav" : ""}`;
-    app.innerHTML = `${options.topbar === false ? "" : topbar(options.title || currentRoute.title, options.back !== false, options.action || "")}
+    app.innerHTML = `${options.topbar === false ? "" : topbar(options.title || currentRoute.title, options.back !== false, options.action || "", options.headerExtra || "", options.headerRow || "")}
       ${currentRoute.hasScrollSearch ? '<div class="compact-search" id="compactSearch"><div class="search-field"><input type="search" placeholder="جستجوی نماد، سفارش یا راهنما"></div></div>' : ""}
       <main class="page-main ${options.auth ? "auth-main" : ""}">${content}</main>
       ${hasNav ? bottomNav(options.active || page) : ""}
@@ -287,9 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const selected = data.watchlists?.[0]?.symbols?.slice(0, 5) || [];
     const hot = (data.hotSymbols || []).slice(0, 5);
     const homeData = data.home || {};
-    let savedHomeTab = "market";
-    try { savedHomeTab = window.localStorage.getItem("home-selected-tab") || "market"; } catch (error) {}
-    const selectedTab = ["market", "fixed", "metals"].includes(savedHomeTab) ? savedHomeTab : "market";
+    const selectedTab = "market";
     const homeTabs = `<div class="home-tabs" role="tablist"><button class="home-tab ${selectedTab === "market" ? "is-active" : ""}" data-home-tab="market" type="button">بورس</button><button class="home-tab ${selectedTab === "fixed" ? "is-active" : ""}" data-home-tab="fixed" type="button">درآمد ثابت</button><button class="home-tab ${selectedTab === "metals" ? "is-active" : ""}" data-home-tab="metals" type="button">طلا/نقره</button></div>`;
     const symbolRows = (items, metadata) => `<div class="home-row-group">${items.map(item => renderCompactAsset(typeof item === "string" ? item : item.symbol, typeof item === "string" ? "" : metadata(item), { statusDot: true })).join("")}</div>`;
     const compactIndices = `<div class="home-market-compact">${(data.marketIndices || []).map(item => `<div class="home-market-row"><div><strong>${item.name}</strong><small>${item.status} · ${item.updatedAt}</small></div><div><b>${item.value}</b><span class="${item.tone}">${item.changePercent}</span></div></div>`).join("")}</div>`;
@@ -371,10 +372,9 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="home-secondary-panel is-active" data-home-secondary-panel="gold">${renderMetalSortTags("gold")}<div class="home-section-heading"><h2>صندوق‌های طلای قابل معامله</h2>${goldFieldsMenu}</div>${renderMetalCards(goldFunds, "gold")}${renderOppositeMetalList(silverFunds, "silver", "برترین صندوق‌های نقره")}<div class="home-section-heading"><h2>سایر صندوق‌های طلا</h2></div>${renderMetalRows(goldFunds.slice(3), "gold")}</div>
       <div class="home-secondary-panel" data-home-secondary-panel="silver">${renderMetalSortTags("silver")}<div class="home-section-heading"><h2>صندوق‌های نقره قابل معامله</h2></div>${renderMetalCards(silverFunds, "silver")}${renderOppositeMetalList(goldFunds, "gold", "برترین صندوق‌های طلا")}<div class="home-section-heading"><h2>سایر صندوق‌های نقره</h2></div>${renderMetalRows(silverFunds.slice(3), "silver")}</div>
     </div>`;
-    const homeBrand = `<a class="home-brand" href="index.html" aria-label="بازار"><span class="home-brand-mark">ب</span><span>بازار</span></a>`;
-    const profileAction = `<a class="topbar-action home-profile-link" href="account.html" aria-label="پروفایل کاربری"><span>ک</span></a>`;
-    shell(`<div class="home-pull-search" id="homePullSearch"><button type="button" data-home-search-open>⌕ جستجو در بازار</button></div><div class="home-page">${homeTabs}${marketPanel}${fixedPanel}${metalsPanel}</div>${searchModal}`,
-      { title: homeBrand, back: false, active: "home", action: profileAction });
+    const homeHeaderRow = `<div class="market-header-top-row market-header-top-row--home"><label class="market-header-search" aria-label="جستجو"><img class="market-header-search-logo" src="./assets/app-logo.png" alt="" aria-hidden="true"><input type="search" readonly data-home-search-open placeholder="جستجوی نماد، صندوق و اوراق..."></label><button class="market-header-icon" type="button" aria-label="پروفایل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c1.2-3.6 3.4-5.4 6.5-5.4s5.3 1.8 6.5 5.4"/></svg></button></div>`;
+    shell(`<div class="home-pull-search" id="homePullSearch"><button type="button" data-home-search-open>⌕ جستجو در بازار</button></div><div class="home-page">${marketPanel}${fixedPanel}${metalsPanel}</div>${searchModal}`,
+      { title: "بازار", back: false, active: "home", headerRow: homeHeaderRow, headerExtra: homeTabs });
   }
 
   function renderSearch() {
@@ -416,12 +416,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const goldRows = goldFunds.map(item => renderMarketFundRow(item, { rowClass: "market-fund-row--gold", subtitle: "صندوق طلا", buttonClass: "market-buy-pill--silver", avatarClass: "market-avatar--gold" })).join("");
     const silverCards = silverFunds.slice(0, 2).map(item => renderMarketFeatureCard(item, { cardClass: "market-feature-card--silver", buttonClass: "market-buy-button--silver" })).join("");
     const silverRows = silverFunds.map(item => renderMarketFundRow(item, { rowClass: "market-fund-row--silver", buttonClass: "market-buy-pill--silver" })).join("");
+    const marketHeaderRow = `<div class="market-header-top-row"><button class="market-header-icon" type="button" aria-label="پروفایل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c1.2-3.6 3.4-5.4 6.5-5.4s5.3 1.8 6.5 5.4"/></svg></button><label class="market-header-search" aria-label="جستجو"><span aria-hidden="true">⌕</span><input type="search" readonly data-market-search placeholder="جستجوی نماد"></label><button class="market-header-icon market-header-icon--market" type="button" aria-label="ابزار بازار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16V8"/><path d="M12 18V6"/><path d="M17 15V9"/><circle cx="7" cy="8" r="1.7"/><circle cx="12" cy="6" r="1.7"/><circle cx="17" cy="9" r="1.7"/></svg></button></div>`;
+    const marketHeader = `<div class="market-header-controls"><div class="market-main-tabs" role="tablist"><button class="is-active" type="button" data-market-tab="stocks">بورس</button><button type="button" data-market-tab="fixed">درآمد ثابت</button><button type="button" data-market-tab="metals">طلا/نقره</button></div></div>`;
     shell(`<section class="market-intro"><div><span>بازار سرمایه ایران</span><h2>نمای کلی بازار</h2><p>داده‌های نمونه · به‌روزرسانی ۱۲:۳۰</p></div>${badge("باز", "positive")}</section>
-      <div class="market-main-tabs" role="tablist"><button class="is-active" type="button" data-market-tab="stocks">بورس</button><button type="button" data-market-tab="fixed">درآمد ثابت</button><button type="button" data-market-tab="metals">طلا/نقره</button></div>
       <div class="market-tab-panel is-active" data-market-panel="stocks">${section("شاخص‌های بازار")}${renderIndices()}<div id="stocks">${section("نمادهای داغ امروز", '<a href="search.html">جستجوی نماد</a>')}<div class="list">${(data.hotSymbols || []).map(item => renderCompactAsset(item.symbol, `ارزش ${item.value}`, { statusDot: true })).join("")}</div></div>${section("همه نمادها")}<div class="list">${data.assets.map(item => renderCompactAsset(item.symbol, "", { statusDot: true })).join("")}</div></div>
       <div class="market-tab-panel" data-market-panel="fixed"><div class="market-inner-tabs market-inner-tabs--soft"><button class="is-active" type="button" data-market-inner="fixed-funds">صندوق‌ها</button><button type="button" data-market-inner="fixed-pro"><span class="market-pro-badge">PRO</span> اوراق حرفه‌ای</button></div><div class="market-inner-panel is-active" data-market-inner-panel="fixed-funds"><div class="fixed-income-sort-chips market-filter-row"><button class="is-active" type="button" data-fixed-sort="trade">ارزش معاملات</button><button type="button" data-fixed-sort="daily">بازده روز</button><button type="button" data-fixed-sort="cash">ورود/خروج پول</button><button type="button" data-fixed-sort="yearly">بازدهی سالانه</button><button type="button" data-fixed-sort="size">اندازه صندوق</button></div><div class="fund-section-header"><h3>صندوق‌های درآمد ثابت</h3><div class="fund-metric-toggle"><button type="button" class="fund-metric-toggle__button" data-fund-metric-toggle>نمایش اطلاعات</button><div class="fund-metric-dropdown" data-fund-metric-dropdown hidden><label><input type="checkbox" data-fund-metric-option="dailyReturn" checked> بازده روز</label><label><input type="checkbox" data-fund-metric-option="cashFlow" checked> ورود/خروج پول</label><label><input type="checkbox" data-fund-metric-option="tradeValue" checked> ارزش معاملات</label><label><input type="checkbox" data-fund-metric-option="yearlyReturn"> بازدهی سالانه</label><label><input type="checkbox" data-fund-metric-option="fundSize"> اندازه صندوق</label></div></div></div><div class="fund-card-carousel market-card-carousel" data-fixed-cards>${fixedCards}</div><div class="fund-insight-card market-insight market-insight--green">پاسارگاد امروز بین صندوق‌های درآمد ثابت، نقدشوندگی بالاتری نشان داده است. <a href="stock-detail.html?symbol=پاسارگاد">مشاهده جزئیات</a></div><div class="market-section-head"><h3>لیست کامل صندوق‌های درآمد ثابت</h3><a href="#">مشاهده همه</a></div><div class="fixed-fund-list market-rows market-rows--flat" data-fixed-list>${fixedRows}</div><button type="button" class="pro-bonds-banner" data-market-inner-back="fixed-pro"><span class="market-pro-badge">PRO</span><strong>اوراق درآمد ثابت حرفه‌ای</strong><small>بازده تا سررسید ثابت، مناسب سرمایه‌گذاران باتجربه.</small><b>مشاهده اوراق</b></button></div><div class="market-inner-panel" data-market-inner-panel="fixed-pro"><div class="market-info-box market-info-box--blue"><span class="market-info-icon">i</span><div><strong>مسیر حرفه‌ای</strong><p>بازده تا سررسید (YTM) ثابت، مناسب سرمایه‌گذاران باتجربه.</p></div></div><div class="market-filter-row"><button class="is-active" type="button">بالاترین بازده</button><button type="button">سررسید کوتاه</button><button type="button">نقدشونده‌ترین</button><button type="button">اخزا</button></div><div class="market-rows market-rows--bonds">${bondRows}</div><button type="button" class="market-back-switch" data-market-inner-back=\"fixed-funds\">← بازگشت به صندوق‌ها</button></div></div>
       <div class="market-tab-panel" data-market-panel="metals"><div class="market-inner-tabs market-inner-tabs--soft market-inner-tabs--gold"><button class="is-active" type="button" data-market-inner="gold">طلا <span class="market-pro-badge market-pro-badge--gold">1</span></button><button type="button" data-market-inner="silver">نقره <span class="market-pro-badge market-pro-badge--silver">2</span></button></div><div class="market-inner-panel is-active" data-market-inner-panel="gold"><div class="market-filter-row"><button class="is-active" type="button">ارزش معاملات</button><button type="button">بازده روزانه</button><button type="button">ورود نقدینگی</button><button type="button">کمترین حباب</button></div><div class="market-meta-strip"><small>برترین: <b class="market-gold-text">ریتون</b></small><small>7 صندوق طلا</small><button type="button" class="market-summary-chip market-summary-chip--gold">شاخص‌ها <b>3</b></button></div><div class="market-card-carousel">${goldCards}</div><div class="market-section-box market-section-box--silver"><div class="market-section-head"><h3>صندوق‌های نقره</h3><a href=\"#\">مشاهده همه ←</a></div><div class="market-rows market-rows--flat">${silverRows}</div></div><div class="market-section-head"><h3>صندوق‌های طلا</h3><a href=\"#\">مشاهده همه</a></div><article class="market-preview-card market-preview-card--gold"><button type=\"button\" class=\"market-buy-pill market-buy-pill--gold\" data-market-buy>خرید</button><div><strong>ریتون</strong><small>صندوق طلا</small></div><div><b class=\"positive\">+0.82%</b><span>1.8T · ↗+210B</span></div><span class=\"market-avatar market-avatar--gold\">ری</span></article></div><div class="market-inner-panel" data-market-inner-panel="silver"><div class="market-filter-row"><button class="is-active" type="button">ارزش معاملات</button><button type="button">بازده روزانه</button><button type="button">ورود نقدینگی</button><button type="button">کمترین حباب</button></div><div class="market-meta-strip"><small>برترین: <b class="market-silver-text">تقرابی</b></small><small>7 صندوق نقره</small><button type="button" class="market-summary-chip market-summary-chip--silver">شاخص‌ها <b>3</b></button></div><div class="market-card-carousel">${silverCards}</div><div class="market-section-box market-section-box--gold"><div class="market-section-head"><h3>صندوق‌های طلا</h3><a href=\"#\">مشاهده همه ←</a></div><div class="market-rows market-rows--flat">${goldRows}</div></div><div class="market-section-head"><h3>صندوق‌های نقره</h3><a href=\"#\">مشاهده همه</a></div><article class="market-preview-card market-preview-card--silver"><button type=\"button\" class=\"market-buy-pill market-buy-pill--silver\" data-market-buy>خرید</button><div><strong>تقرابی</strong><small>صندوق نقره</small></div><div><b class=\"positive\">+0.42%</b><span>248B · ↗+28B</span></div><span class=\"market-avatar\">نق</span></article></div></div>`,
-      { title: "بازار", back: false, active: "home" });
+      { title: "بازار", back: false, active: "home", headerRow: marketHeaderRow, headerExtra: marketHeader });
   }
 
   function renderFixedIncome() {
@@ -533,7 +534,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderSettings() {
     shell(`<section class="hero-block"><p class="hero-eyebrow">ظاهر و ترجیحات</p><h2>تنظیمات برنامه</h2><p>انتخاب پوسته و رنگ اصلی فقط روی صفحات جدید اعمال می‌شود و صفحه قفل‌شده فولاد را بازطراحی نمی‌کند.</p></section>
       ${section("حالت پوسته")}<div class="setting-options" id="themeOptions"><button class="setting-option" data-theme-value="system"><span>سیستم</span>${badge("پیشنهادی")}</button><button class="setting-option" data-theme-value="light"><span>روشن</span><span>☀</span></button><button class="setting-option" data-theme-value="dark"><span>تاریک</span><span>◐</span></button></div>
-      ${section("رنگ اصلی برنامه")}<div class="setting-options" id="accentOptions"><button class="setting-option" data-accent-value="orange"><span>نارنجی پاسارگاد</span><i class="color-dot" data-color="#F58220"></i></button><button class="setting-option" data-accent-value="green"><span>سبز رابین‌هود</span><i class="color-dot" data-color="#00A36C"></i></button><button class="setting-option" data-accent-value="blue"><span>آبی تریدینگ‌ویو</span><i class="color-dot" data-color="#2962FF"></i></button></div>
+      ${section("رنگ اصلی برنامه")}<div class="setting-options" id="accentOptions"><button class="setting-option" data-accent-value="green"><span>سبز آی پاسارگاد</span><i class="color-dot" data-color="#00B806"></i></button><button class="setting-option" data-accent-value="blue"><span>آبی اطلاعاتی</span><i class="color-dot" data-color="#1570EF"></i></button><button class="setting-option" data-accent-value="amber"><span>کهربایی هشدار</span><i class="color-dot" data-color="#F79009"></i></button></div>
       ${section("ترجیحات کاربر")}<div class="list">${row("زبان", "رابط فارسی و راست‌به‌چپ", "فارسی", "#")}${row("قالب اعداد", "نمایش خوانای قیمت‌ها", "انگلیسی", "#")}${row("اعلان‌ها", "سفارش، بازار، بانک و امنیت", "", "notifications.html")}${row("اسناد و بانک‌ها", "مدیریت اطلاعات حساب", "", "account.html")}</div>`,
       { title: "تنظیمات", active: "account" });
   }
@@ -657,6 +658,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function initScrollSearch() {
+    document.querySelectorAll("[data-market-search]").forEach(input => {
+      const openSearchPage = event => {
+        event?.preventDefault?.();
+        window.location.href = "search.html";
+      };
+      input.addEventListener("click", openSearchPage);
+      input.addEventListener("focus", openSearchPage);
+    });
     const compact = document.getElementById("compactSearch");
     if (!compact) return;
     const input = compact.querySelector('input');

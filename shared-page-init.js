@@ -41,7 +41,7 @@
     };
     const updateSelected = () => {
       const theme = readSetting("trading-theme", "light");
-      const accent = readSetting("trading-accent", "orange");
+      const accent = readSetting("trading-accent", "green");
       themeOptions.forEach(item => item.classList.toggle("is-selected", item.dataset.themeValue === theme));
       accentOptions.forEach(item => item.classList.toggle("is-selected", item.dataset.accentValue === accent));
     };

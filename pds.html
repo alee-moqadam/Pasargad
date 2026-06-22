@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pasargad Design System v1.0</title>
+  <link rel="stylesheet" href="./shared.css?v=62">
+  <script src="./theme.js?v=3"></script>
+</head>
+<body data-page="pds-docs">
+  <main class="pds-docs pds-page">
+    <section class="pds-docs-hero pds-container">
+      <p>PDS v1.0</p>
+      <h1>سیستم طراحی پاسارگاد</h1>
+      <span>توکن‌ها، کامپوننت‌ها و الگوهای مالی برای محصولات معاملاتی، بانکی و سرمایه‌گذاری.</span>
+    </section>
+
+    <section class="pds-docs-grid pds-container" aria-label="اصول طراحی">
+      <article class="pds-card"><h2>شفافیت</h2><p>خوانایی داده و تصمیم‌گیری سریع، اولویت اصلی هر کامپوننت است.</p></article>
+      <article class="pds-card"><h2>تراکم اطلاعات</h2><p>اطلاعات مالی با سلسله‌مراتب مشخص و اعداد جدولی نمایش داده می‌شوند.</p></article>
+      <article class="pds-card"><h2>اعتماد</h2><p>رنگ‌ها، فاصله‌ها و سایه‌ها آرام، حرفه‌ای و پایدار هستند.</p></article>
+    </section>
+
+    <section class="pds-doc-section pds-container">
+      <h2>Design Tokens</h2>
+      <div class="pds-token-grid">
+        <span style="--swatch:#00B806">Primary</span>
+        <span style="--swatch:#F5F5F5">Background</span>
+        <span style="--swatch:#FFFFFF">Surface</span>
+        <span style="--swatch:#D92D20">Error</span>
+        <span style="--swatch:#F79009">Warning</span>
+        <span style="--swatch:#1570EF">Info</span>
+      </div>
+      <pre><code>color.bg.default        --pds-color-bg-default
+color.bg.surface        --pds-color-bg-surface
+color.text.primary      --pds-color-text-primary
+color.border.default    --pds-color-border-default
+color.action.primary    --pds-color-action-primary
+color.state.success     --pds-color-state-success</code></pre>
+    </section>
+
+    <section class="pds-doc-section pds-container">
+      <h2>Figma Variables Structure</h2>
+      <pre><code>Pasargad / Primitive / Color / Neutral
+Pasargad / Primitive / Color / Brand
+Pasargad / Semantic / Color / Background
+Pasargad / Semantic / Color / Text
+Pasargad / Semantic / Color / Border
+Pasargad / Semantic / Color / Action
+Pasargad / Semantic / Color / State
+Pasargad / Type / Persian
+Pasargad / Space / Bootstrap
+Pasargad / Radius
+Pasargad / Elevation
+Modes: Light, Dark</code></pre>
+    </section>
+
+    <section class="pds-doc-section pds-container">
+      <h2>Bootstrap Mapping</h2>
+      <div class="pds-table-wrap">
+        <table class="pds-table">
+          <thead><tr><th>Bootstrap</th><th>PDS Token</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>primary</td><td>--pds-color-action-primary</td><td>#00B806</td></tr>
+            <tr><td>success</td><td>--pds-color-state-success</td><td>#00B806</td></tr>
+            <tr><td>danger</td><td>--pds-color-state-danger</td><td>#D92D20</td></tr>
+            <tr><td>warning</td><td>--pds-color-state-warning</td><td>#F79009</td></tr>
+            <tr><td>info</td><td>--pds-color-state-info</td><td>#1570EF</td></tr>
+            <tr><td>spacer 1..5</td><td>--pds-space-1..5</td><td>4 تا 20px</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pds-doc-section pds-container">
+      <h2>Core Components</h2>
+      <div class="pds-component-row">
+        <button class="pds-button pds-button--primary">خرید</button>
+        <button class="pds-button pds-button--secondary">جزئیات</button>
+        <button class="pds-button pds-button--ghost">انصراف</button>
+        <button class="pds-button pds-button--danger">فروش</button>
+      </div>
+      <div class="pds-component-row">
+        <span class="pds-chip is-active">ارزش معاملات</span>
+        <span class="pds-chip">بازده روزانه</span>
+        <span class="pds-badge pds-badge--success">فعال</span>
+        <span class="pds-badge pds-badge--info">PRO</span>
+      </div>
+      <div class="pds-field">
+        <label class="pds-label" for="pdsSearch">جستجو</label>
+        <input id="pdsSearch" class="pds-input" type="search" placeholder="نماد یا صندوق">
+      </div>
+    </section>
+
+    <section class="pds-doc-section pds-container">
+      <h2>Financial Components</h2>
+      <div class="pds-docs-grid">
+        <article class="pds-fund-card">
+          <span class="pds-badge pds-badge--success">ETF</span>
+          <h3>صندوق پاسارگاد</h3>
+          <p>درآمد ثابت قابل معامله</p>
+          <strong class="pds-price-cell">1,842,000</strong>
+          <span class="pds-percent-change pds-positive">+1.24%</span>
+        </article>
+        <article class="pds-watchlist-item">
+          <div><strong>فولاد</strong><small>فولاد مبارکه اصفهان</small></div>
+          <div><b class="pds-price-cell">7,220</b><span class="pds-percent-change pds-negative">-0.48%</span></div>
+        </article>
+        <article class="pds-trading-action-bar">
+          <button class="pds-button pds-button--primary">خرید</button>
+          <button class="pds-button pds-button--danger">فروش</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="pds-doc-section pds-container">
+      <h2>Storybook Setup</h2>
+      <pre><code>npm create storybook@latest
+Import:
+  ./pds-tokens.css
+  ./pds-components.css
+Recommended stories:
+  Button, Input, Tabs, Card, Table
+  PriceCell, FundCard, WatchlistItem, OrderBook</code></pre>
+    </section>
+  </main>
+</body>
+</html>

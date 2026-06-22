@@ -11,7 +11,7 @@ const priceLabel = document.getElementById("advancedPrice");
 const params = new URLSearchParams(window.location.search);
 const symbol = params.get("symbol") || "فولاد";
 const asset = window.TradingMockData?.stockDetails?.[symbol] || window.TradingMockData?.stockDetails?.["فولاد"];
-const contextualColor = asset.changePercent > 0 ? "#00A36C" : asset.changePercent < 0 ? "#d65d32" : "#2962FF";
+const contextualColor = asset.changePercent > 0 ? "#00B806" : asset.changePercent < 0 ? "#D92D20" : "#1570EF";
 document.documentElement.style.setProperty("--negative-accent", contextualColor);
 document.documentElement.style.setProperty("--chart-accent-color", contextualColor);
 document.getElementById("advancedSymbol").textContent = symbol;

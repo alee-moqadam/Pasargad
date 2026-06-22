@@ -540,7 +540,7 @@
       depthChart.appendChild(centerLine);
 
       addPath(pathFor(bidDepth, 177, -1), 24, "#197a4b", "rgba(25,122,75,0.08)");
-      addPath(pathFor(askDepth, 177, 1), 330, "#d65d32", "rgba(214,93,50,0.08)");
+      addPath(pathFor(askDepth, 177, 1), 330, "#D92D20", "rgba(217,45,32,0.08)");
       depthChartDrawn = true;
     }
 

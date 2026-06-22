@@ -1,0 +1,160 @@
+:root {
+  color-scheme: light;
+
+  /* Pasargad AI chat palette single source of truth */
+  --pds-color-primary-main: #00B806;
+  --pds-color-primary-hover: #00A906;
+  --pds-color-primary-pressed: #009A05;
+  --pds-color-primary-surface: #EAF8EB;
+
+  --pds-color-accent-main: #1570EF;
+  --pds-color-accent-hover: #175CD3;
+  --pds-color-accent-pressed: #1849A9;
+  --pds-color-accent-surface: #EFF8FF;
+
+  --pds-color-neutral-0: #FFFFFF;
+  --pds-color-neutral-50: #F8FAFC;
+  --pds-color-neutral-100: #F1F5F9;
+  --pds-color-neutral-200: #E2E8F0;
+  --pds-color-neutral-300: #CBD5E1;
+  --pds-color-neutral-400: #94A3B8;
+  --pds-color-neutral-500: #64748B;
+  --pds-color-neutral-600: #475569;
+  --pds-color-neutral-700: #334155;
+  --pds-color-neutral-800: #1E293B;
+  --pds-color-neutral-900: #0F172A;
+  --pds-color-neutral-1000: #020617;
+
+  --pds-color-positive-50: #EAF8EB;
+  --pds-color-positive-500: #00B806;
+  --pds-color-positive-700: #009A05;
+
+  --pds-color-negative-50: #FEF3F2;
+  --pds-color-negative-500: #D92D20;
+  --pds-color-negative-700: #B42318;
+
+  --pds-color-warning-50: #FFFAEB;
+  --pds-color-warning-500: #F79009;
+  --pds-color-warning-700: #B54708;
+
+  --pds-color-info-50: #EFF8FF;
+  --pds-color-info-500: #1570EF;
+  --pds-color-info-700: #175CD3;
+
+  --pds-color-bg-default: var(--pds-color-neutral-50);
+  --pds-color-bg-surface: var(--pds-color-neutral-0);
+  --pds-color-bg-elevated: var(--pds-color-neutral-0);
+  --pds-color-bg-muted: var(--pds-color-neutral-100);
+  --color-background-app: rgba(15, 23, 42, 0.024);
+  --color-surface-main: #FFFFFF;
+  --pds-color-text-primary: var(--pds-color-neutral-900);
+  --pds-color-text-secondary: var(--pds-color-neutral-700);
+  --pds-color-text-muted: var(--pds-color-neutral-500);
+  --pds-color-text-inverse: var(--pds-color-neutral-0);
+  --pds-color-border-default: var(--pds-color-neutral-200);
+  --pds-color-border-subtle: var(--pds-color-neutral-100);
+  --pds-color-action-primary: var(--pds-color-primary-main);
+  --pds-color-action-primary-hover: var(--pds-color-primary-hover);
+  --pds-color-action-primary-pressed: var(--pds-color-primary-pressed);
+  --pds-color-action-primary-surface: var(--pds-color-primary-surface);
+  --pds-color-state-success: var(--pds-color-positive-500);
+  --pds-color-state-success-strong: var(--pds-color-positive-700);
+  --pds-color-state-success-surface: var(--pds-color-positive-50);
+  --pds-color-state-danger: var(--pds-color-negative-500);
+  --pds-color-state-danger-strong: var(--pds-color-negative-700);
+  --pds-color-state-danger-surface: var(--pds-color-negative-50);
+  --pds-color-state-warning: var(--pds-color-warning-500);
+  --pds-color-state-warning-strong: var(--pds-color-warning-700);
+  --pds-color-state-warning-surface: var(--pds-color-warning-50);
+  --pds-color-state-info: var(--pds-color-info-500);
+  --pds-color-state-info-strong: var(--pds-color-info-700);
+  --pds-color-state-info-surface: var(--pds-color-info-50);
+  --pds-color-focus-ring: color-mix(in srgb, var(--pds-color-action-primary) 24%, transparent);
+
+  --pds-font-family-fa: "IRANSans", "IRANSansX", "Vazirmatn", Tahoma, Arial, sans-serif;
+  --pds-font-family-number: "IRANSans", "IRANSansX", "Vazirmatn", Tahoma, Arial, sans-serif;
+  --pds-font-weight-regular: 400;
+  --pds-font-weight-medium: 500;
+  --pds-font-weight-semibold: 600;
+  --pds-font-weight-bold: 700;
+  --pds-type-display-lg-size: 48px;
+  --pds-type-display-lg-line: 56px;
+  --pds-type-display-md-size: 40px;
+  --pds-type-display-md-line: 48px;
+  --pds-type-headline-size: 32px;
+  --pds-type-headline-line: 40px;
+  --pds-type-title-size: 24px;
+  --pds-type-title-line: 32px;
+  --pds-type-body-lg-size: 16px;
+  --pds-type-body-lg-line: 28px;
+  --pds-type-body-md-size: 14px;
+  --pds-type-body-md-line: 24px;
+  --pds-type-label-size: 12px;
+  --pds-type-label-line: 20px;
+  --pds-space-1: 4px;
+  --pds-space-2: 8px;
+  --pds-space-3: 12px;
+  --pds-space-4: 16px;
+  --pds-space-5: 20px;
+  --pds-space-6: 24px;
+  --pds-space-7: 32px;
+  --pds-space-8: 40px;
+  --pds-space-9: 48px;
+  --pds-space-10: 64px;
+  --pds-breakpoint-xs: 0;
+  --pds-breakpoint-sm: 576px;
+  --pds-breakpoint-md: 768px;
+  --pds-breakpoint-lg: 992px;
+  --pds-breakpoint-xl: 1200px;
+  --pds-breakpoint-xxl: 1400px;
+  --pds-radius-xs: 4px;
+  --pds-radius-sm: 8px;
+  --pds-radius-md: 12px;
+  --pds-radius-lg: 16px;
+  --pds-radius-xl: 24px;
+  --pds-radius-pill: 9999px;
+  --pds-shadow-none: none;
+  --pds-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --pds-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --pds-shadow-lg: 0 10px 24px rgba(15, 23, 42, 0.10);
+  --pds-shadow-xl: 0 18px 40px rgba(15, 23, 42, 0.12);
+  --pds-touch-target-min: 44px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pds-color-bg-default: var(--color-background-app);
+  --pds-color-bg-surface: var(--color-surface-main);
+  --pds-color-bg-elevated: var(--color-surface-main);
+  --pds-color-bg-muted: #1E293B;
+  --pds-color-text-primary: #F8FAFC;
+  --pds-color-text-secondary: #CBD5E1;
+  --pds-color-text-muted: #94A3B8;
+  --pds-color-text-inverse: #FFFFFF;
+  --pds-color-border-default: #334155;
+  --pds-color-border-subtle: #1E293B;
+  --pds-color-action-primary-surface: color-mix(in srgb, var(--pds-color-action-primary) 18%, var(--pds-color-bg-surface));
+  --pds-color-state-danger-surface: color-mix(in srgb, var(--pds-color-state-danger) 18%, var(--pds-color-bg-surface));
+  --pds-color-state-warning-surface: color-mix(in srgb, var(--pds-color-state-warning) 18%, var(--pds-color-bg-surface));
+  --pds-color-state-info-surface: color-mix(in srgb, var(--pds-color-state-info) 18%, var(--pds-color-bg-surface));
+  --pds-color-focus-ring: color-mix(in srgb, var(--pds-color-action-primary) 32%, transparent);
+}
+
+[dir="rtl"] {
+  --pds-start: right;
+  --pds-end: left;
+}
+
+[dir="ltr"] {
+  --pds-start: left;
+  --pds-end: right;
+}
+
+.pds-number,
+.number,
+[data-number] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--pds-font-family-number);
+  font-variant-numeric: tabular-nums;
+}

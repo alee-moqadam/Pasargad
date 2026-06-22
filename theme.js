@@ -1,8 +1,8 @@
 (function () {
   const accents = {
-    orange: { color: "#F58220", soft: "#fff0e4", strong: "#c85f09" },
-    green: { color: "#00A36C", soft: "#e4f7f0", strong: "#007d53" },
-    blue: { color: "#2962FF", soft: "#e9efff", strong: "#1747cc" }
+    green: { color: "#00B806", soft: "#EAF8EB", strong: "#009A05", hover: "#00A906" },
+    blue: { color: "#1570EF", soft: "#EFF8FF", strong: "#175CD3", hover: "#175CD3" },
+    amber: { color: "#F79009", soft: "#FFFAEB", strong: "#B54708", hover: "#DC6803" }
   };
   const validThemes = new Set(["light", "dark", "system"]);
   const validAccents = new Set(Object.keys(accents));
@@ -40,12 +40,12 @@
 
   function applyTheme() {
     const savedMode = readStorage("trading-theme", "light");
-    const savedAccent = readStorage("trading-accent", "orange");
+    const savedAccent = readStorage("trading-accent", "green");
     const mode = validThemes.has(savedMode) ? savedMode : "light";
-    const accentName = validAccents.has(savedAccent) ? savedAccent : "orange";
+    const accentName = validAccents.has(savedAccent) ? savedAccent : "green";
     if (savedMode !== mode) writeStorage("trading-theme", mode);
     if (savedAccent !== accentName) writeStorage("trading-accent", accentName);
-    const accent = accents[accentName] || accents.orange;
+    const accent = accents[accentName] || accents.green;
     document.documentElement.dataset.theme = resolvedTheme(mode);
     document.documentElement.dataset.themeMode = mode;
     document.documentElement.dataset.accent = accentName;
@@ -54,6 +54,10 @@
     document.documentElement.style.setProperty("--accent-color-strong", accent.strong);
     document.documentElement.style.setProperty("--button-primary-bg", accent.color);
     document.documentElement.style.setProperty("--focus-ring-color", `${accent.color}40`);
+    document.documentElement.style.setProperty("--pds-color-action-primary", accent.color);
+    document.documentElement.style.setProperty("--pds-color-action-primary-hover", accent.hover || accent.color);
+    document.documentElement.style.setProperty("--pds-color-action-primary-pressed", accent.strong);
+    document.documentElement.style.setProperty("--pds-color-action-primary-surface", accent.soft);
   }
 
   window.TradingTheme = {
@@ -64,13 +68,13 @@
       applyTheme();
     },
     setAccent(accent) {
-      writeStorage("trading-accent", validAccents.has(accent) ? accent : "orange");
+      writeStorage("trading-accent", validAccents.has(accent) ? accent : "green");
       applyTheme();
     },
     applyStockAccent(performance) {
       const now = Date.now();
       const stored = readJsonStorage("stock-context-accent");
-      const desired = performance < 0 ? "#d65d32" : performance > 0 ? "#00A36C" : null;
+      const desired = performance < 0 ? "#D92D20" : performance > 0 ? "#00B806" : null;
       let contextual = stored && stored.expires > now && stored.color === desired ? stored.color : desired;
       if (!stored || stored.expires <= now || stored.color !== desired) {
         if (contextual) writeStorage("stock-context-accent", JSON.stringify({ color: contextual, expires: now + 600000 }));

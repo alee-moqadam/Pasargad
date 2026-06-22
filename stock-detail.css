@@ -1,3 +1,5 @@
+    @import url("./pds-tokens.css?v=1");
+
     /* LOCAL PERSIAN FONT: Add the IRANSans files to ./fonts/ to activate it. */
     @font-face {
       font-family: "IRANSans";
@@ -15,29 +17,29 @@
       font-display: swap;
     }
 
-    /* DESIGN TOKENS: Change these variables to quickly restyle the prototype. */
+    /* DESIGN TOKENS: mapped to PDS v1 semantic tokens. */
     :root {
-      --background: #f3f3f1;
-      --surface: #ffffff;
-      --divider: #eeeeeb;
-      --text-primary: #171714;
-      --text-secondary: #555550;
-      --text-muted: #8a8a84;
-      --negative-accent: #d65d32;
+      --background: var(--color-background-app);
+      --surface: var(--color-surface-main);
+      --divider: var(--pds-color-border-default);
+      --text-primary: var(--pds-color-text-primary);
+      --text-secondary: var(--pds-color-text-secondary);
+      --text-muted: var(--pds-color-text-muted);
+      --negative-accent: var(--pds-color-state-danger);
       --negative-accentt: #b4b4b4;
-      --negative-soft: #fff0e9;
-      --positive-accent: #197a4b;
-      --neutral-chip: #f4f4f1;
-      --active-chip: #d65d32;
-      --active-chip-text: #ffffff;
-      --cta-background: #d65d32;
-      --cta-text: #ffffff;
-      --radius-sm: 7px;
-      --radius-md: 11px;
+      --negative-soft: var(--pds-color-state-danger-surface);
+      --positive-accent: var(--pds-color-state-success-strong);
+      --neutral-chip: var(--color-surface-main);
+      --active-chip: var(--pds-color-state-danger);
+      --active-chip-text: var(--pds-color-text-inverse);
+      --cta-background: var(--pds-color-state-danger);
+      --cta-text: var(--pds-color-text-inverse);
+      --radius-sm: var(--pds-radius-sm);
+      --radius-md: var(--pds-radius-md);
       --market-visual-height: 280px;
       --floating-bar-inset: 8px;
       --floating-bar-radius: 22px;
-      --floating-bar-bg: rgba(255, 255, 255, 0.96);
+      --floating-bar-bg: rgba(243, 243, 241, 0.96);
       --floating-bar-shadow: 0 8px 24px rgba(20, 20, 18, 0.08);
       --floating-bar-border: 1px solid rgba(238, 238, 235, 0.9);
       --topbar-height: 48px;
@@ -57,8 +59,8 @@
       --line-tight: 1.2;
       --line-compact: 1.4;
       --line-body: 1.62;
-      --font-fa: "IRANSans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-number: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-fa: var(--pds-font-family-fa);
+      --font-number: var(--pds-font-family-number);
     }
 
     * { box-sizing: border-box; }
@@ -841,7 +843,7 @@
       height: 120px;
       margin-bottom: var(--space-12);
       border-radius: var(--radius-md);
-      background: #fafaf8;
+      background: var(--color-surface-main);
     }
 
     .depth-chart svg {
@@ -903,7 +905,7 @@
       padding: var(--space-20) var(--space-16);
       border: 0;
       border-radius: var(--radius-sm);
-      background: #fafaf8;
+      background: var(--color-surface-main);
     }
 
     .news-teaser-top,
@@ -1025,7 +1027,7 @@
       gap: var(--space-8);
       padding: var(--space-12);
       border-radius: var(--radius-sm);
-      background: #fafaf8;
+      background: var(--color-surface-main);
 	  margin-bottom: var(--space-24);
     }
 
@@ -1383,7 +1385,7 @@
       margin: var(--space-16) 0;
       padding: var(--space-12);
       border-radius: var(--radius-md);
-      background: #fafaf8;
+      background: var(--color-surface-main);
     }
 
     .order-ticket-actions {

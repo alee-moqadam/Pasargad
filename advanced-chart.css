@@ -1,14 +1,16 @@
+@import url("./pds-tokens.css?v=1");
+
 :root {
-  --surface: #ffffff;
-  --background: #f3f3f1;
-  --divider: #eeeeeb;
-  --text-primary: #171714;
-  --text-muted: #8a8a84;
-  --negative-accent: #d65d32;
-  --positive-accent: #197a4b;
-  --negative-soft: #fff0e9;
-  --font-fa: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-number: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --surface: var(--color-surface-main);
+  --background: var(--color-background-app);
+  --divider: var(--pds-color-border-default);
+  --text-primary: var(--pds-color-text-primary);
+  --text-muted: var(--pds-color-text-muted);
+  --negative-accent: var(--pds-color-state-danger);
+  --positive-accent: var(--pds-color-state-success-strong);
+  --negative-soft: var(--pds-color-state-danger-surface);
+  --font-fa: var(--pds-font-family-fa);
+  --font-number: var(--pds-font-family-number);
 }
 
 * { box-sizing: border-box; }
